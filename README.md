@@ -8,6 +8,8 @@ Built for Instagram / creator bios: show a personal promo code, then send fans t
 
 - `https://get.trekstakapp.com/?code=MAYA20`
 - `https://get.trekstakapp.com/MAYA20`
+- `https://get.trekstakapp.com/join/ABC123` (trip join code; also `?join=ABC123`)
+- Trip join links copy the code to the clipboard and show Social Hub join instructions
 
 ## Assets
 

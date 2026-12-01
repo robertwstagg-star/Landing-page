@@ -7,10 +7,23 @@
   <script>
     (function () {
       var path = location.pathname.replace(/^\/+|\/+$/g, "");
-      if (!path || path.indexOf("/") !== -1) {
+      if (!path) {
         location.replace("/");
         return;
       }
+
+      var joinMatch = path.match(/^join\/([A-Za-z0-9]+)$/i);
+      if (joinMatch) {
+        location.replace("/?join=" + encodeURIComponent(joinMatch[1].toUpperCase()));
+        return;
+      }
+
+      // Nested non-join paths fall back to home.
+      if (path.indexOf("/") !== -1) {
+        location.replace("/");
+        return;
+      }
+
       location.replace("/?code=" + encodeURIComponent(path));
     })();
   </script>

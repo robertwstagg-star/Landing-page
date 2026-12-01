@@ -1,20 +1,39 @@
 (function () {
   var APP_STORE_HTTPS = "https://apps.apple.com/app/trekstak/id6758947030";
   var APP_STORE_ITMS = "itms-apps://apps.apple.com/app/id6758947030";
+  var JOIN_STORAGE_KEY = "trekstak_join_code";
+  var PROMO_STORAGE_KEY = "trekstak_promo_code";
 
-  function readCode() {
+  function readInvite() {
     var params = new URLSearchParams(window.location.search);
-    var fromQuery = params.get("code") || params.get("ref") || params.get("c");
-    if (fromQuery) return sanitize(fromQuery);
+    var joinQuery = params.get("join");
+    if (joinQuery) {
+      return { kind: "join", code: sanitizeJoin(joinQuery) };
+    }
+
+    var promoQuery = params.get("code") || params.get("ref") || params.get("c");
+    if (promoQuery) {
+      return { kind: "promo", code: sanitizePromo(promoQuery) };
+    }
 
     var path = window.location.pathname.replace(/^\/+|\/+$/g, "");
-    if (!path || path === "index.html") return "";
-    // Ignore nested paths like assets; only accept a single segment
-    if (path.indexOf("/") !== -1) return "";
-    return sanitize(path);
+    if (!path || path === "index.html") {
+      return { kind: null, code: "" };
+    }
+
+    var joinMatch = path.match(/^join\/([A-Za-z0-9]+)$/i);
+    if (joinMatch) {
+      return { kind: "join", code: sanitizeJoin(joinMatch[1]) };
+    }
+
+    // Nested paths that are not /join/CODE are ignored (assets, etc.).
+    if (path.indexOf("/") !== -1) {
+      return { kind: null, code: "" };
+    }
+    return { kind: "promo", code: sanitizePromo(path) };
   }
 
-  function sanitize(value) {
+  function sanitizePromo(value) {
     return String(value || "")
       .trim()
       .toUpperCase()
@@ -22,34 +41,77 @@
       .slice(0, 24);
   }
 
-  function showCode(code) {
+  function sanitizeJoin(value) {
+    return String(value || "")
+      .trim()
+      .toUpperCase()
+      .replace(/[^A-Z0-9]/g, "")
+      .slice(0, 6);
+  }
+
+  function showCode(invite) {
     var codeBlock = document.getElementById("code-block");
     var offerLine = document.getElementById("offer-line");
     var value = document.getElementById("code-value");
+    var heading = document.getElementById("code-heading");
     if (!codeBlock || !value) return;
 
-    if (!code) {
+    var code = invite && invite.code ? invite.code : "";
+    var kind = invite && invite.kind ? invite.kind : null;
+
+    if (!code || !kind) {
       codeBlock.hidden = true;
       codeBlock.classList.add("is-empty");
+      codeBlock.classList.remove("is-join");
       if (offerLine) {
         offerLine.innerHTML =
           "Self-guided tours, travel tools, bars, restaurants, Viator experiences, and family activities.";
       }
-      document.body.classList.remove("has-promo");
+      if (heading) heading.textContent = "Your promo code";
+      document.body.classList.remove("has-promo", "has-join");
       return;
     }
 
     value.textContent = code;
     codeBlock.hidden = false;
     codeBlock.classList.remove("is-empty");
-    document.body.classList.add("has-promo");
-    if (offerLine) {
-      offerLine.innerHTML =
-        "Start your 7-day preview and use your promo code to get <strong>20% off</strong> your first year.";
+    document.body.classList.add(kind === "join" ? "has-join" : "has-promo");
+    document.body.classList.remove(kind === "join" ? "has-promo" : "has-join");
+
+    if (kind === "join") {
+      codeBlock.classList.add("is-join");
+      if (heading) heading.textContent = "Your trip join code";
+      if (offerLine) {
+        offerLine.innerHTML =
+          "Download TrekStak, open <strong>Social Hub → Join a trip</strong>, and paste this code. The code is also copied to your clipboard.";
+      }
+      try {
+        sessionStorage.setItem(JOIN_STORAGE_KEY, code);
+        localStorage.setItem(JOIN_STORAGE_KEY, code);
+      } catch (err) {}
+      bridgeClipboard(code);
+    } else {
+      codeBlock.classList.remove("is-join");
+      if (heading) heading.textContent = "Your promo code";
+      if (offerLine) {
+        offerLine.innerHTML =
+          "Start your 7-day preview and use your promo code to get <strong>20% off</strong> your first year.";
+      }
+      try {
+        sessionStorage.setItem(PROMO_STORAGE_KEY, code);
+      } catch (err) {}
     }
-    try {
-      sessionStorage.setItem("trekstak_promo_code", code);
-    } catch (err) {}
+  }
+
+  function bridgeClipboard(code) {
+    if (!code) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).catch(function () {
+        fallbackCopy(code);
+      });
+    } else {
+      fallbackCopy(code);
+    }
   }
 
   function wireCopy(code) {
@@ -123,8 +185,8 @@
     });
   }
 
-  var code = readCode();
-  showCode(code);
-  wireCopy(code);
+  var invite = readInvite();
+  showCode(invite);
+  wireCopy(invite.code);
   wireAppStore();
 })();
