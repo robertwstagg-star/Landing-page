@@ -11,8 +11,9 @@ Built for Instagram / creator bios: show a personal promo code, then send fans t
 
 ## Assets
 
-- `assets/trekstak-logo.png` — header logo
-- `assets/apple-badge-black.png` — App Store badge
+- `finallogo.png` / `finallogo .png` — header logo
+- `apple-badge-black.png` — App Store badge
+- `google-play-badge.png` — Google Play badge
 
 ## Publish
 

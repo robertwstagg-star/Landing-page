@@ -24,23 +24,31 @@
 
   function showCode(code) {
     var codeBlock = document.getElementById("code-block");
-    var noCode = document.getElementById("no-code-block");
+    var offerLine = document.getElementById("offer-line");
     var value = document.getElementById("code-value");
-    if (!codeBlock || !noCode || !value) return;
+    if (!codeBlock || !value) return;
 
     if (!code) {
       codeBlock.hidden = true;
       codeBlock.classList.add("is-empty");
-      noCode.hidden = false;
+      if (offerLine) {
+        offerLine.innerHTML =
+          "Self-guided tours, travel tools, bars, restaurants, Viator experiences, and family activities.";
+      }
+      document.body.classList.remove("has-promo");
       return;
     }
 
     value.textContent = code;
     codeBlock.hidden = false;
     codeBlock.classList.remove("is-empty");
-    noCode.hidden = true;
+    document.body.classList.add("has-promo");
+    if (offerLine) {
+      offerLine.innerHTML =
+        "Start your 7-day preview and use your promo code to get <strong>20% off</strong> your first year.";
+    }
     try {
-      sessionStorage.setItem("trekstak_creator_code", code);
+      sessionStorage.setItem("trekstak_promo_code", code);
     } catch (err) {}
   }
 
