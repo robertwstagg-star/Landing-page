@@ -11,6 +11,15 @@ Built for Instagram / creator bios: show a personal promo code, then send fans t
 - `https://get.trekstakapp.com/join/ABC123` (trip join code; also `?join=ABC123`)
 - Trip join links copy the code to the clipboard and show Social Hub join instructions
 
+## Deep links (Universal Links / App Links)
+
+Serve these from the site root (no redirect, correct content type):
+
+- `/.well-known/apple-app-site-association` — iOS Universal Links (`A6HY33776U.ca.trekstak`)
+- `/.well-known/assetlinks.json` — Android App Links (`com.trekstak.myapp`)
+
+Replace `REPLACE_WITH_PLAY_APP_SIGNING_SHA256` in `assetlinks.json` with the Play Console **App signing** certificate SHA-256 (colon-separated hex). Then republish get-site.
+
 ## Assets
 
 - `finallogo.png` / `finallogo .png` — header logo

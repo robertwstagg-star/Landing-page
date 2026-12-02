@@ -1,0 +1,11 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "A6HY33776U.ca.trekstak",
+        "paths": [ "/join/*", "/join" ]
+      }
+    ]
+  }
+}
