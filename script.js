@@ -65,7 +65,7 @@
       codeBlock.classList.remove("is-join");
       if (offerLine) {
         offerLine.innerHTML =
-          "Self-guided tours, travel tools, bars, restaurants, Viator experiences, and family activities.";
+          "We just launched on Android! Just in time for the Christmas travel rush. Explore our curated city guides, self-guided tours, hand-picked restaurants, pub crawls, family activities, and Viator experiences. Also, check out our all-in-one travel operating system to plan, build, and run your trip.";
       }
       if (heading) heading.textContent = "Your promo code";
       document.body.classList.remove("has-promo", "has-join");

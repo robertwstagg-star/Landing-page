@@ -206,10 +206,11 @@ h1 {
 }
 
 .offer-line {
-  margin: 0 auto 1.1rem;
+  margin: 0 auto 1.25rem;
   color: var(--muted);
   font-size: 1.02rem;
-  max-width: 24rem;
+  line-height: 1.55;
+  max-width: 32rem;
 }
 
 .offer-line strong {
