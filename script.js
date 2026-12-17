@@ -65,7 +65,7 @@
       codeBlock.classList.remove("is-join");
       if (offerLine) {
         offerLine.innerHTML =
-          "We just launched on Android! Just in time for your winter holiday. Explore our self-guided tours, hand-picked restaurants, pub crawls, family activities, and Viator experiences.";
+          "We just launched on Android! Just in time for your winter holiday. Explore self-guided tours, hand-picked restaurants, pub crawls, family activities, and our all-in-one trip builder.";
       }
       if (heading) heading.textContent = "Your promo code";
       document.body.classList.remove("has-promo", "has-join");
